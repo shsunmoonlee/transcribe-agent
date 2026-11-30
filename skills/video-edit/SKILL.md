@@ -25,8 +25,9 @@ standard library only) turns word timings into cut lists and renders them.
 Upload the local file (the `transcribe-audio` skill covers quoting and starting the job; follow
 its rules). Use the uploaded file, not a link, when the user wants the cut rendered from their
 own footage. Ask the user which names, products and brands the recording mentions and pass them
-as `vocabulary` on `transcribe`: a misspelled brand ends up burned into captions and quoted in
-post copy, and the terms cannot be added after the job finishes. Wait for `completed`, then save
+as `vocabulary` on `transcribe`, each with the misspellings you expect (`heard_as` is required;
+only listed spellings are replaced): a misspelled brand ends up burned into captions and quoted in
+post copy, and the terms are fixed when the job is created. Wait for `completed`, then save
 every word timing:
 
 `python3 vedit.py words <transcription_id> -o words.json`

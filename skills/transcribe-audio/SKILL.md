@@ -36,8 +36,10 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
    `{term, heard_as}` entries, each with 1-5 wrong spellings that the
    transcript replaces with the term (for example
    `{"term": "Postiz", "heard_as": ["Postie's", "Posties", "Postis"]}`). Use it
-   for names and domain terms, never everyday words. The terms apply to this
-   job only and cannot be added after it finishes.
+   for names and domain terms, never everyday words. Matching is whole-word and
+   ignores case; a `heard_as` equal to its term is refused, and Chinese
+   recordings are not corrected yet. The terms apply to this job only and are
+   fixed when it is created.
 3. For short recordings, long-poll with `waitForTranscription` (each call
    covers ~90 s; `_timed_out: true` means still processing; call it again,
    this is the expected loop, not an error). For long recordings, hand the
