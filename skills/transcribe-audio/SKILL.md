@@ -31,7 +31,13 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
    is refused with `max_charge_exceeded` and nothing is started. Report the
    refused figure and ask; do not raise the ceiling yourself.
 2. Call `transcribe` with the source. It returns `id` immediately; jobs are
-   asynchronous.
+   asynchronous. When the recording names people, products or brands that
+   speech recognition tends to misspell, pass `vocabulary`: up to 50
+   `{term, heard_as}` entries, each with 1-5 wrong spellings that the
+   transcript replaces with the term (for example
+   `{"term": "Postiz", "heard_as": ["Postie's", "Posties", "Postis"]}`). Use it
+   for names and domain terms, never everyday words. The terms apply to this
+   job only and cannot be added after it finishes.
 3. For short recordings, long-poll with `waitForTranscription` (each call
    covers ~90 s; `_timed_out: true` means still processing; call it again,
    this is the expected loop, not an error). For long recordings, hand the

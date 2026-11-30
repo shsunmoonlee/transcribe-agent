@@ -14,6 +14,8 @@ Bump the version in every plugin manifest with each release; CI checks it.
   JSON) re-timed to the edit, and post copy from the same transcript.
 - `examples/video-edit/vedit.py`: the standard-library helper the skill uses (`words`, `roughcut`,
   `snap`, `render`, `captions`). `render` works with ffmpeg 6 to 9 and uses VideoToolbox on macOS.
+- `transcribe-audio` and `video-edit` document the `vocabulary` input of `transcribe` (per-file
+  names and terms with the misspellings to replace), live on the MCP server since 2026-11-29.
 
 ## Plugin 1.8.2
 
