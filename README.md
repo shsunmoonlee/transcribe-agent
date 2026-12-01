@@ -17,6 +17,21 @@ Claude plugin directory reads it. Other agent integrations live on `main`.
   cited Q&A.
 - `commands/transcribe.md`: `/transcribe <url-or-file> [what you want back]`.
 
+## What it runs and sends
+
+- **One remote MCP server**, `https://transcribe.so/mcp` over HTTPS. Claude
+  sends it the links, questions and transcript ids you give it, and it returns
+  transcripts, chapters, answers, subtitle files and clip links.
+- **Another AI model writes the answers.** Summaries, chapters and the cited
+  Q&A answers are written by AI language models that transcribe.so runs, on
+  servers it operates or through providers it contracts, not by Claude.
+  Transcripts and speaker labels come from transcribe.so's speech models.
+  Claude shows you those results.
+- **Local files, Claude Code only, when you ask for one:** Claude uploads the
+  file over HTTPS to a short-lived upload link from transcribe.so's file
+  storage. The chat apps never upload files.
+- **Nothing runs locally:** no hooks, no local server, no package downloads.
+
 ## Install and connect
 
 1. Install **transcribe.so** from the plugin directory in Claude, Cowork or
