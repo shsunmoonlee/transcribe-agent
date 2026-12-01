@@ -110,8 +110,8 @@ same library everywhere.
 
 ## Connecting
 
-If these tools are not available in this conversation, the transcribe.so MCP
-server is not connected yet: follow the Connecting section of the
+If no transcribe.so tools are available in this conversation, the
+transcribe.so MCP server is not connected yet: follow the Connecting section of the
 `transcribe-audio` skill, and never answer from memory in the meantime.
 
 ## Related

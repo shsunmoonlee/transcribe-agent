@@ -20,10 +20,12 @@ Claude plugin directory reads it. Other agent integrations live on `main`.
 ## Install and connect
 
 1. Install **transcribe.so** from the plugin directory in Claude, Cowork or
-   Claude Code. In Claude Code you can also run:
+   Claude Code. In Claude Code you can also install it from this repository's
+   marketplace, which installs the version on `main`:
 
    ```
-   /plugin install transcribe-so --marketplace shsunmoonlee/transcribe-agent
+   /plugin marketplace add shsunmoonlee/transcribe-agent
+   /plugin install transcribe-so@transcribe-agent
    ```
 2. Connect it once:
    - Claude apps and Cowork: open https://claude.ai/customize/connectors,
@@ -32,8 +34,7 @@ Claude plugin directory reads it. Other agent integrations live on `main`.
 3. Ask Claude to transcribe a link, for example:
    `/transcribe https://www.youtube.com/watch?v=...`
 
-Sign-in happens in the browser on transcribe.so (OAuth). The plugin itself
-stores no credentials.
+Sign-in happens in the browser on transcribe.so (OAuth).
 
 ## Links
 

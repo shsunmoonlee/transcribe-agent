@@ -6,9 +6,10 @@ argument-hint: <url-or-file-path> [what you want back]
 Transcribe this recording with the `transcribe-so` MCP server: $ARGUMENTS
 
 If no recording was given above, ask the user for a link (YouTube, a podcast
-episode, a media file URL) or a local file path, and stop until they answer.
-If the `transcribe-so` tools are not available, follow the Connecting section
-of the `transcribe-audio` skill first.
+episode, a media file URL; in Claude Code a local file path also works), and
+stop until they answer.
+If no transcribe.so tools (`getQuote`, `transcribe`) are available, follow the
+Connecting section of the `transcribe-audio` skill first.
 
 Follow the `transcribe-audio` skill: pick the right source (`youtube`,
 `platform_url`, `external_url`, or `createUpload` + `upload` for a local
