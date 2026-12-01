@@ -249,6 +249,11 @@ there.
   and transcript ids you give it, and it returns transcripts, chapters,
   answers, subtitle files and clip links. Sign-in is OAuth in your browser on
   the first tool call, or a transcribe.so API key you enter through `/mcp`.
+- **Another AI model writes the answers.** Summaries, chapters and the cited
+  Q&A answers are written by AI language models that transcribe.so runs, on
+  servers it operates or through providers it contracts, not by Claude.
+  Transcripts and speaker labels come from transcribe.so's speech models.
+  Claude shows you those results.
 - **Local files, Claude Code only, when you ask for one:** `createUpload`
   returns a short-lived presigned HTTPS URL for transcribe.so's file storage
   on Cloudflare R2 (an `r2.cloudflarestorage.com` address), and Claude sends
