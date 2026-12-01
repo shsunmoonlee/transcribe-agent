@@ -5,6 +5,18 @@ manifests (1.x, tracking the MCP server version).
 
 Bump the version in every plugin manifest with each release; CI checks it.
 
+## Plugin 1.8.3
+
+### Changed
+
+- Skills: the API-key authentication note is replaced by a Connecting section. When no transcribe.so
+  tools are available, Claude tells the user how to connect the server (claude.ai/customize/connectors
+  in the Claude apps and Cowork, `/mcp` in Claude Code) instead of guessing.
+- `/transcribe` asks for a link when none was given; a local file path is offered only in Claude Code.
+- The Claude plugin directory now tracks the `claude-directory` branch, which holds only the Claude
+  plugin (no CLI, other manifests, assets or API-key text) so its credential policy check passes.
+  Keep `skills/` and `commands/` identical on both branches; never open a PR from `claude-directory`.
+
 ## Plugin 1.8.2
 
 Manifests only; no skill or tool changes.
