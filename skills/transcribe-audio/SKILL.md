@@ -82,8 +82,9 @@ If no transcribe.so tools (`getQuote`, `transcribe`) are available in this
 conversation, the server is not connected yet. Do not guess or invent results. Tell the user how to connect,
 then continue once they have:
 
-- Claude apps and Cowork: open https://claude.ai/customize/connectors, choose
-  transcribe.so (it may be listed as transcribe-so), click Connect and sign in.
+- Claude apps and Cowork: open Customize, then Connectors
+  (claude.ai/customize/connectors), choose transcribe.so (it may be listed as
+  transcribe-so), click Connect and sign in.
 - Claude Code: run `/mcp`, choose the transcribe-so entry, and sign in in the
   browser window that opens.
 - Any other app: open its connector or MCP server settings, choose
