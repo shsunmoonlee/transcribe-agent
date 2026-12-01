@@ -86,6 +86,8 @@ then continue once they have:
   transcribe.so (it may be listed as transcribe-so), click Connect and sign in.
 - Claude Code: run `/mcp`, choose the transcribe-so entry, and sign in in the
   browser window that opens.
+- Any other app: open its connector or MCP server settings, choose
+  transcribe.so, and sign in.
 
 ## Related
 
