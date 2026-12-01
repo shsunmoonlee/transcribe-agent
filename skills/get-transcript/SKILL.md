@@ -108,10 +108,11 @@ same library everywhere.
   `getTranscriptionResult include=["qna"]` do not consume the allowance; read
   those first.
 
-## Authentication
+## Connecting
 
-OAuth 2.0 (automatic browser flow) or a `tsk_live_*` API key as Bearer.
-Guide: https://transcribe.so/auth.md
+If these tools are not available in this conversation, the transcribe.so MCP
+server is not connected yet: follow the Connecting section of the
+`transcribe-audio` skill, and never answer from memory in the meantime.
 
 ## Related
 

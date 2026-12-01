@@ -72,11 +72,20 @@ to receive a signed `transcription.completed` / `transcription.failed`
 webhook instead of polling (the per-job HMAC secret comes back as
 `callback.secret`).
 
-## Authentication
+## Connecting
 
-The MCP server authenticates via OAuth 2.0 (browser flow starts automatically
-on first use) or a `tsk_live_*` API key from
-https://transcribe.so/settings/api-keys sent as the Bearer token.
+The tools above come from the hosted transcribe.so MCP server. The user signs
+in to it once in the browser (OAuth); new users can create a transcribe.so
+account on the same page. The plugin itself holds no credentials.
+
+If these tools are not available in this conversation, the server is not
+connected yet. Do not guess or invent results. Tell the user how to connect,
+then continue once they have:
+
+- Claude apps and Cowork: open https://claude.ai/customize/connectors, choose
+  transcribe.so (it may be listed as transcribe-so), click Connect and sign in.
+- Claude Code: run `/mcp`, choose `transcribe-so`, and sign in in the browser
+  window that opens.
 
 ## Related
 
