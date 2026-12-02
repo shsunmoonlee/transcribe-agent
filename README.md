@@ -45,7 +45,7 @@ hard rules, and exit codes.
 ```
 
 The plugin connects Claude to the remote MCP server at
-`https://transcribe.so/mcp` (24 tools) and bundles the `transcribe-audio` and
+`https://transcribe.so/mcp` and bundles the `transcribe-audio` and
 `get-transcript` skills plus a one-shot `/transcribe` command. First tool call
 triggers the OAuth browser flow; alternatively authenticate with a
 `tsk_live_*` API key via `/mcp`.
@@ -57,6 +57,39 @@ npm install -g transcribe-so     # or: pnpm install -g transcribe-so
 export TRANSCRIBE_API_KEY=tsk_live_...   # https://transcribe.so/settings/api-keys
 transcribe-so me
 ```
+
+### 4. Local MCP server over stdio (Claude Desktop, Cursor, Windsurf, Zed, any MCP client)
+
+For MCP clients that start a local process instead of connecting to a URL.
+The CLI's `mcp` command (CLI 0.3.0 or later) speaks MCP over stdio and
+forwards every request to `https://transcribe.so/mcp` with your API key, so
+the tools and answers are the hosted server's own.
+
+```json
+{
+  "mcpServers": {
+    "transcribe-so": {
+      "command": "npx",
+      "args": ["-y", "transcribe-so@latest", "mcp"],
+      "env": { "TRANSCRIBE_API_KEY": "tsk_live_..." }
+    }
+  }
+}
+```
+
+Without `TRANSCRIBE_API_KEY` it still starts and lists the tools, and each
+call returns a message saying where to create a key. It never retries a
+request, and it sends the key only to transcribe.so. To run it in Docker,
+built from this repository:
+
+```bash
+docker build -t transcribe-so-mcp .
+docker run -i --rm -e TRANSCRIBE_API_KEY transcribe-so-mcp
+```
+
+This server is part of the CLI. The Claude plugin does not use it: the
+plugin connects to the hosted server directly (see
+[What the Claude plugin runs and sends](#what-the-claude-plugin-runs-and-sends)).
 
 ### Codex
 
