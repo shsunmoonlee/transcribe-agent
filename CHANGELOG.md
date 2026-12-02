@@ -5,6 +5,27 @@ manifests (1.x, tracking the MCP server version).
 
 Bump the version in every plugin manifest with each release; CI checks it.
 
+## CLI 0.3.0
+
+### Added
+
+- `transcribe-so mcp`: the transcribe.so MCP server over stdio, for MCP clients that start a local
+  process (Claude Desktop, Cursor, Windsurf, Zed) and for registries that run a Docker image. With
+  `TRANSCRIBE_API_KEY` set it forwards every request to https://transcribe.so/mcp. Without a key it
+  answers `initialize` and `tools/list` from a bundled snapshot (`src/mcp-tools.json`) with no network
+  call, and `tools/call` returns a message saying where to create a key. Every request gets exactly
+  one answer with its id (rate limits, refused keys and server errors become JSON-RPC errors), no
+  request is retried, and the key goes only to transcribe.so (`--allow-custom-host` for another host).
+- `scripts/snapshot-mcp-tools.mjs` refreshes the snapshot with a write-scope key; `--check` compares
+  it with the public server card. Run it before each CLI release.
+- `Dockerfile` (builds the CLI from source and runs `transcribe-so mcp`) and `glama.json`.
+
+## Plugin 1.8.4
+
+Manifests only; no skill, command or tool changes. The README gains the local stdio section above
+(it is a CLI feature: the Claude plugin still connects to the hosted server and reads no local
+credentials) and drops a stale tool count. The `claude-directory` branch is unchanged.
+
 ## Plugin 1.8.3
 
 ### Changed

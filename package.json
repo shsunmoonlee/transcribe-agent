@@ -1,6 +1,6 @@
 {
   "name": "transcribe-so",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "transcribe.so CLI for agents and scripts: transcribe YouTube videos, podcasts, media URLs, and local files into speaker-labelled transcripts with chapters, sections, cited Q&A, and subtitles. Pure-JSON stdout.",
   "main": "dist/index.js",
   "bin": {
