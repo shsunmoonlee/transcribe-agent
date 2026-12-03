@@ -9,9 +9,9 @@ Bump the version in every plugin manifest with each release; CI checks it.
 
 ### Changed
 
-- Manifest, npm and README descriptions now lead with what the plugin finds: who said what and exactly when,
-  plus chapters, highlights, quotes and subtitles. No behaviour change. The npm description ships with the
-  next CLI publish.
+- Manifest, npm and README descriptions now lead with who said what and exactly when, then the transcript,
+  chapters, highlights, quotes and subtitles. No behaviour change. The npm description ships with the next
+  CLI publish.
 
 ## CLI 0.3.0
 

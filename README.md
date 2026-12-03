@@ -1,11 +1,11 @@
 # transcribe-agent
 
 Find who said what and exactly when they said it. Connect once, then paste a
-link into Claude, Codex, Cursor, Gemini CLI or any MCP client and ask for
+link into Claude, ChatGPT, Codex, Cursor, Gemini CLI or any MCP client and ask for
 chapters, highlights, quotes with who said it and when, or subtitles. The
 hours of work after a recording, done in minutes.
 
-One repo with three ways in: a pure-JSON CLI (`transcribe-so`, which also runs
+The repo has three ways in. There is a CLI (`transcribe-so`, which also runs
 the MCP server over stdio with `npx transcribe-so mcp`), an agent skill for
 `npx skills add`, and a Claude Code plugin bundling the transcribe.so remote
 MCP server.

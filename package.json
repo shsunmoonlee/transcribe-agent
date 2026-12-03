@@ -1,7 +1,7 @@
 {
   "name": "transcribe-so",
   "version": "0.3.0",
-  "description": "Find who said what and exactly when in any YouTube video, podcast, media link or local file, from your terminal, scripts or any MCP client (npx transcribe-so mcp). Chapters, highlights, quotes with the speaker and timestamp, and subtitles, as pure JSON.",
+  "description": "Find who said what and exactly when in a YouTube video, podcast, media link or local file, from your terminal, scripts or a local MCP client (npx transcribe-so mcp). Transcripts with chapters, highlights, quotes with the speaker and timestamp, and subtitles, ready to pipe.",
   "main": "dist/index.js",
   "bin": {
     "transcribe-so": "dist/index.js"
