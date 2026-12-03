@@ -1,11 +1,17 @@
 # transcribe-agent
 
-Make any agent transcribe. One repo with three ways in: a pure-JSON CLI
-(`transcribe-so`), an agent skill for `npx skills add`, and a Claude Code
-plugin bundling the transcribe.so remote MCP server.
+Find who said what and exactly when they said it. Connect once, then paste a
+link into Claude, ChatGPT, Codex, Cursor, Gemini CLI or any MCP client and ask for
+chapters, highlights, quotes with who said it and when, or subtitles. The
+hours of work after a recording, done in minutes.
 
-transcribe.so turns YouTube videos, podcasts, direct media URLs, and local
-files into speaker-labelled transcripts with timestamped segments, chapters,
+The repo has three ways in. There is a CLI (`transcribe-so`, which also runs
+the MCP server over stdio with `npx transcribe-so mcp`), an agent skill for
+`npx skills add`, and a Claude Code plugin bundling the transcribe.so remote
+MCP server.
+
+Works with YouTube videos, podcasts, direct media URLs and local files. Every
+transcript comes with speaker labels, timestamped segments, chapters,
 sections, cited Q&A, subtitle files (SRT, VTT, karaoke VTT), full transcript
 exports, segment search, and paste-ready captions for Instagram, X, Threads,
 LinkedIn, YouTube, Spotify and Apple Podcasts.
@@ -45,7 +51,7 @@ hard rules, and exit codes.
 ```
 
 The plugin connects Claude to the remote MCP server at
-`https://transcribe.so/mcp` (24 tools) and bundles the `transcribe-audio`,
+`https://transcribe.so/mcp` and bundles the `transcribe-audio`,
 `get-transcript` and `video-edit` skills plus a one-shot `/transcribe` command. First tool call
 triggers the OAuth browser flow; alternatively authenticate with a
 `tsk_live_*` API key via `/mcp`.
@@ -57,6 +63,39 @@ npm install -g transcribe-so     # or: pnpm install -g transcribe-so
 export TRANSCRIBE_API_KEY=tsk_live_...   # https://transcribe.so/settings/api-keys
 transcribe-so me
 ```
+
+### 4. Local MCP server over stdio (Claude Desktop, Cursor, Windsurf, Zed, any MCP client)
+
+For MCP clients that start a local process instead of connecting to a URL.
+The CLI's `mcp` command (CLI 0.3.0 or later) speaks MCP over stdio and
+forwards every request to `https://transcribe.so/mcp` with your API key, so
+the tools and answers are the hosted server's own.
+
+```json
+{
+  "mcpServers": {
+    "transcribe-so": {
+      "command": "npx",
+      "args": ["-y", "transcribe-so@latest", "mcp"],
+      "env": { "TRANSCRIBE_API_KEY": "tsk_live_..." }
+    }
+  }
+}
+```
+
+Without `TRANSCRIBE_API_KEY` it still starts and lists the tools, and each
+call returns a message saying where to create a key. It never retries a
+request, and it sends the key only to transcribe.so. To run it in Docker,
+built from this repository:
+
+```bash
+docker build -t transcribe-so-mcp .
+docker run -i --rm -e TRANSCRIBE_API_KEY transcribe-so-mcp
+```
+
+This server is part of the CLI. The Claude plugin does not use it: the
+plugin connects to the hosted server directly (see
+[What the Claude plugin runs and sends](#what-the-claude-plugin-runs-and-sends)).
 
 ### Codex
 
@@ -265,6 +304,11 @@ there.
   and transcript ids you give it, and it returns transcripts, chapters,
   answers, subtitle files and clip links. Sign-in is OAuth in your browser on
   the first tool call, or a transcribe.so API key you enter through `/mcp`.
+- **Another AI model writes the answers.** Summaries, chapters and the cited
+  Q&A answers are written by AI language models that transcribe.so runs, on
+  servers it operates or through providers it contracts, not by Claude.
+  Transcripts and speaker labels come from transcribe.so's speech models.
+  Claude shows you those results.
 - **Local files, Claude Code only, when you ask for one:** `createUpload`
   returns a short-lived presigned HTTPS URL for transcribe.so's file storage
   on Cloudflare R2 (an `r2.cloudflarestorage.com` address), and Claude sends

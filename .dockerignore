@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+assets
+examples
+skills
+commands
+.claude-plugin
+.codex-plugin
+.cursor-plugin
+.grok-plugin
+.agents

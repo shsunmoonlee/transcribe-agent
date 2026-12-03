@@ -26,7 +26,8 @@ Upload the local file (the `transcribe-audio` skill covers quoting and starting 
 its rules). Use the uploaded file, not a link, when the user wants the cut rendered from their
 own footage. Ask the user which names, products and brands the recording mentions and pass them
 as `vocabulary` on `transcribe`, each with the misspellings you expect (`heard_as` is required;
-only listed spellings are replaced): a misspelled brand ends up burned into captions and quoted in
+only listed spellings are replaced, except that a domain-shaped term such as `transcribe.so` also
+catches `transcribe dot so` and, for `.so`, `Transcribed So`): a misspelled brand ends up burned into captions and quoted in
 post copy, and the terms are fixed when the job is created. Wait for `completed`, then save
 every word timing:
 

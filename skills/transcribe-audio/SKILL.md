@@ -38,8 +38,11 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
    `{"term": "Postiz", "heard_as": ["Postie's", "Posties", "Postis"]}`). Use it
    for names and domain terms, never everyday words. Matching is whole-word and
    ignores case; a `heard_as` equal to its term is refused, and Chinese
-   recordings are not corrected yet. The terms apply to this job only and are
-   fixed when it is created.
+   recordings are not corrected yet. A term shaped like a domain (`name.so`,
+   `name.ai`) also matches its spoken form `name dot so` without listing it,
+   and for `.so` the capitalized `Name So` / `Named So`; still list any other
+   misspelling you expect. The terms apply to this job only and are fixed
+   when it is created.
 3. For short recordings, long-poll with `waitForTranscription` (each call
    covers ~90 s; `_timed_out: true` means still processing; call it again,
    this is the expected loop, not an error). For long recordings, hand the
@@ -80,11 +83,23 @@ to receive a signed `transcription.completed` / `transcription.failed`
 webhook instead of polling (the per-job HMAC secret comes back as
 `callback.secret`).
 
-## Authentication
+## Connecting
 
-The MCP server authenticates via OAuth 2.0 (browser flow starts automatically
-on first use) or a `tsk_live_*` API key from
-https://transcribe.so/settings/api-keys sent as the Bearer token.
+The tools above come from the hosted transcribe.so MCP server. The user signs
+in to it once in the browser (OAuth); new users can create a transcribe.so
+account on the same page.
+
+If no transcribe.so tools (`getQuote`, `transcribe`) are available in this
+conversation, the server is not connected yet. Do not guess or invent results. Tell the user how to connect,
+then continue once they have:
+
+- Claude apps and Cowork: open Customize, then Connectors
+  (claude.ai/customize/connectors), choose transcribe.so (it may be listed as
+  transcribe-so), click Connect and sign in.
+- Claude Code: run `/mcp`, choose the transcribe-so entry, and sign in in the
+  browser window that opens.
+- Any other app: open its connector or MCP server settings, choose
+  transcribe.so, and sign in.
 
 ## Related
 

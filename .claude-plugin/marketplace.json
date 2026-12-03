@@ -13,7 +13,7 @@
     {
       "name": "transcribe-so",
       "source": "./",
-      "description": "Transcribe audio and video (YouTube, podcasts, uploads) into speaker-labelled transcripts with chapters, cited Q&A, word timings, subtitles, and hosted captioned clips, via the transcribe.so remote MCP server.",
+      "description": "Find who said what and exactly when in a YouTube video, podcast or uploaded recording. Ask for the transcript with speaker labels, chapters, highlights, quotes with the speaker and timestamp, or subtitles, and the hours of work after a recording are done in minutes.",
       "skills": [
         "./skills/transcribe-audio",
         "./skills/get-transcript",

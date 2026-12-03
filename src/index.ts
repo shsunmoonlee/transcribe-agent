@@ -19,6 +19,7 @@ import {
 } from './commands/core';
 import { subtitles, ask, transcript, captions, search } from './commands/artifacts';
 import { upload } from './commands/upload';
+import { mcpStdio } from './commands/mcp';
 import {
   CAPTION_DESTINATION_NAMES,
   CAPTION_VARIANTS,
@@ -116,7 +117,7 @@ function segmentWindowOptions(y: Argv): Argv {
 const parser = yargs(hideBin(process.argv))
   .scriptName('transcribe-so')
   .usage(
-    '$0 <command> [options]\n\nPure-JSON stdout, except the three raw-output commands (subtitles, transcript,\ncaptions) which print a body you can pipe to a file; progress goes to stderr.'
+    '$0 <command> [options]\n\nPure-JSON stdout, except the three raw-output commands (subtitles, transcript,\ncaptions) which print a body you can pipe to a file, and `mcp`, which speaks MCP over stdio;\nprogress goes to stderr.'
   )
   .option('allow-custom-host', {
     describe:
@@ -130,6 +131,13 @@ const parser = yargs(hideBin(process.argv))
     'Check whether TRANSCRIBE_API_KEY authenticates against the API',
     {},
     authStatus as any
+  )
+  .command(
+    'mcp',
+    'Run the transcribe.so MCP server over stdio for a local MCP client (forwards to https://transcribe.so/mcp; without TRANSCRIBE_API_KEY it lists the tools only)',
+    (y: Argv) =>
+      y.example('TRANSCRIBE_API_KEY=tsk_live_... $0 mcp', 'Start the stdio server, as an MCP client would'),
+    mcpStdio as any
   )
   .command(
     'me',

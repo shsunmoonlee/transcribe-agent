@@ -15,7 +15,49 @@ Bump the version in every plugin manifest with each release; CI checks it.
 - `examples/video-edit/vedit.py`: the standard-library helper the skill uses (`words`, `roughcut`,
   `snap`, `render`, `captions`). `render` works with ffmpeg 6 to 9 and uses VideoToolbox on macOS.
 - `transcribe-audio` and `video-edit` document the `vocabulary` input of `transcribe` (per-file
-  names and terms with the misspellings to replace), live on the MCP server since 2026-11-29.
+  names and terms with the misspellings to replace), live on the MCP server since 2026-11-29,
+  including the spoken forms a domain-shaped term matches on its own (transcribe.so #4184).
+
+## Plugin 1.8.5
+
+### Changed
+
+- Manifest, npm and README descriptions now lead with who said what and exactly when, then the transcript,
+  chapters, highlights, quotes and subtitles. No behaviour change. The npm description ships with the next
+  CLI publish.
+
+## CLI 0.3.0
+
+### Added
+
+- `transcribe-so mcp`: the transcribe.so MCP server over stdio, for MCP clients that start a local
+  process (Claude Desktop, Cursor, Windsurf, Zed) and for registries that run a Docker image. With
+  `TRANSCRIBE_API_KEY` set it forwards every request to https://transcribe.so/mcp. Without a key it
+  answers `initialize` and `tools/list` from a bundled snapshot (`src/mcp-tools.json`) with no network
+  call, and `tools/call` returns a message saying where to create a key. Every request gets exactly
+  one answer with its id (rate limits, refused keys and server errors become JSON-RPC errors), no
+  request is retried, and the key goes only to transcribe.so (`--allow-custom-host` for another host).
+- `scripts/snapshot-mcp-tools.mjs` refreshes the snapshot with a write-scope key; `--check` compares
+  it with the public server card. Run it before each CLI release.
+- `Dockerfile` (builds the CLI from source and runs `transcribe-so mcp`) and `glama.json`.
+
+## Plugin 1.8.4
+
+Manifests only; no skill, command or tool changes. The README gains the local stdio section above
+(it is a CLI feature: the Claude plugin still connects to the hosted server and reads no local
+credentials) and drops a stale tool count. The `claude-directory` branch is unchanged.
+
+## Plugin 1.8.3
+
+### Changed
+
+- Skills: the API-key authentication note is replaced by a Connecting section. When no transcribe.so
+  tools are available, Claude tells the user how to connect the server (claude.ai/customize/connectors
+  in the Claude apps and Cowork, `/mcp` in Claude Code) instead of guessing.
+- `/transcribe` asks for a link when none was given; a local file path is offered only in Claude Code.
+- The Claude plugin directory now tracks the `claude-directory` branch, which holds only the Claude
+  plugin (no CLI, other manifests, assets or API-key text) so its credential policy check passes.
+  Keep `skills/` and `commands/` identical on both branches; never open a PR from `claude-directory`.
 
 ## Plugin 1.8.2
 
