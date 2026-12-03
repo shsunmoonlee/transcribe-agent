@@ -5,6 +5,14 @@ manifests (1.x, tracking the MCP server version).
 
 Bump the version in every plugin manifest with each release; CI checks it.
 
+## Plugin 1.8.5
+
+### Changed
+
+- Manifest, npm and README descriptions now lead with what the plugin finds: who said what and exactly when,
+  plus chapters, highlights, quotes and subtitles. No behaviour change. The npm description ships with the
+  next CLI publish.
+
 ## CLI 0.3.0
 
 ### Added

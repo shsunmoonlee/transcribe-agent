@@ -1,7 +1,7 @@
 {
   "name": "transcribe-so",
-  "version": "1.8.4",
-  "description": "Transcribe audio and video (YouTube, podcasts, uploads) into speaker-labelled transcripts with chapters, cited Q&A, word timings, subtitles, and hosted captioned clips, via the transcribe.so remote MCP server.",
+  "version": "1.8.5",
+  "description": "Find who said what and exactly when in any YouTube video, podcast or upload. Ask for chapters, highlights, quotes with the speaker and timestamp, or subtitles, and the hours of work after a recording are done in minutes.",
   "author": {
     "name": "transcribe.so",
     "email": "support@transcribe.so",
