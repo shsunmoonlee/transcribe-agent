@@ -1,6 +1,6 @@
 {
   "name": "transcribe-so",
-  "version": "1.8.5",
+  "version": "1.9.0",
   "description": "Find who said what and exactly when in a YouTube video, podcast or uploaded recording. Ask for the transcript with speaker labels, chapters, highlights, quotes with the speaker and timestamp, or subtitles, and the hours of work after a recording are done in minutes.",
   "author": {
     "name": "transcribe.so",
@@ -21,7 +21,8 @@
   ],
   "skills": [
     "./skills/transcribe-audio",
-    "./skills/get-transcript"
+    "./skills/get-transcript",
+    "./skills/video-edit"
   ],
   "mcpServers": {
     "transcribe-so": {
