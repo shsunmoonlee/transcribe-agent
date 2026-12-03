@@ -1,7 +1,7 @@
 {
   "name": "transcribe-so",
   "version": "0.3.0",
-  "description": "transcribe.so CLI for agents and scripts: transcribe YouTube videos, podcasts, media URLs, and local files into speaker-labelled transcripts with chapters, sections, cited Q&A, and subtitles. Pure-JSON stdout.",
+  "description": "Find who said what and exactly when in a YouTube video, podcast, media link or local file, from your terminal, scripts or a local MCP client (npx transcribe-so mcp). Transcripts with chapters, highlights, quotes with the speaker and timestamp, and subtitles, ready to pipe.",
   "main": "dist/index.js",
   "bin": {
     "transcribe-so": "dist/index.js"

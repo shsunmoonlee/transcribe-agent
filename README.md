@@ -1,11 +1,17 @@
 # transcribe-agent
 
-Make any agent transcribe. One repo with three ways in: a pure-JSON CLI
-(`transcribe-so`), an agent skill for `npx skills add`, and a Claude Code
-plugin bundling the transcribe.so remote MCP server.
+Find who said what and exactly when they said it. Connect once, then paste a
+link into Claude, ChatGPT, Codex, Cursor, Gemini CLI or any MCP client and ask for
+chapters, highlights, quotes with who said it and when, or subtitles. The
+hours of work after a recording, done in minutes.
 
-transcribe.so turns YouTube videos, podcasts, direct media URLs, and local
-files into speaker-labelled transcripts with timestamped segments, chapters,
+The repo has three ways in. There is a CLI (`transcribe-so`, which also runs
+the MCP server over stdio with `npx transcribe-so mcp`), an agent skill for
+`npx skills add`, and a Claude Code plugin bundling the transcribe.so remote
+MCP server.
+
+Works with YouTube videos, podcasts, direct media URLs and local files. Every
+transcript comes with speaker labels, timestamped segments, chapters,
 sections, cited Q&A, subtitle files (SRT, VTT, karaoke VTT), full transcript
 exports, segment search, and paste-ready captions for Instagram, X, Threads,
 LinkedIn, YouTube, Spotify and Apple Podcasts.
