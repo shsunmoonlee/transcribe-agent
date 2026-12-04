@@ -205,8 +205,8 @@ Claude edits video from text. The `video-edit` skill takes word timings and spea
 transcribe.so and cuts on your machine with ffmpeg: a rough cut of a long talking-head take (dead air
 and false starts removed), vertical shorts that start and end on whole sentences, and captions (SRT
 plus Remotion `Caption[]` JSON) re-timed to the edit. The helper is one standard-library Python file
-that ships inside the skill, `skills/video-edit/scripts/vedit.py`; the skill runs that copy and
-downloads nothing:
+that ships inside the skill, `skills/video-edit/scripts/vedit.py`; the skill runs that copy from the
+installed plugin and downloads nothing. By hand, from a clone of this repo:
 
 ```bash
 cp skills/video-edit/scripts/vedit.py .
@@ -292,7 +292,9 @@ every manifest description carry no money, promotion or account-tier wording,
 no em-dashes, and no links outside transcribe.so and github.com. The agent
 learns what `getQuote` reports and when to ask the user before starting,
 nothing more. It also fails when the manifests disagree on the version or
-when `skills/` holds anything but `<skill>/SKILL.md`. Rules:
+when `skills/` holds anything but `<skill>/SKILL.md` and helper code in
+`<skill>/scripts/*.py` (shipped as code: its links are checked, its wording
+is not). Rules:
 <https://developers.openai.com/plugins/plugin-guidelines>.
 
 The root [SKILL.md](SKILL.md) documents the CLI for `npx skills add` and is
@@ -315,9 +317,17 @@ there.
   returns a short-lived presigned HTTPS URL for transcribe.so's file storage
   on Cloudflare R2 (an `r2.cloudflarestorage.com` address), and Claude sends
   the file there with an HTTP PUT. Chat clients never upload files.
-- **Nothing else:** no hooks, no local server, no package downloads, no
-  telemetry, and no credentials read from your machine. The skills and the
-  `/transcribe` command are Markdown instructions for Claude.
+- **The video-edit helper, on your machine, when you ask for an edit:**
+  [`skills/video-edit/scripts/vedit.py`](skills/video-edit/scripts/vedit.py)
+  (Python 3, standard library only, shell agents such as Claude Code).
+  `vedit.py words` reads `TRANSCRIBE_API_KEY` from your environment and sends
+  it only to `https://transcribe.so/api/v1` (or a localhost address you set in
+  `TRANSCRIBE_API_BASE`) to fetch word timings; `render` runs your local
+  ffmpeg and ffprobe on the files you name and writes new files. It downloads
+  nothing and sends no media anywhere.
+- **Nothing else:** no hooks, no local server, no package downloads and no
+  telemetry. Apart from that helper, the skills and the `/transcribe` command
+  are Markdown instructions for Claude.
 - Starting a transcription or rendering a clip draws on your transcribe.so
   account balance. Claude checks the free quote first and asks before it
   starts anything, unless you already gave it a spending limit.

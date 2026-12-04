@@ -28,6 +28,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 
 TERMINAL = re.compile(r"[.?!。？！]['\")\]」』]*$")
@@ -411,12 +412,23 @@ def cmd_captions(a):
     write_srt(words, a.o or "captions.srt")
 
 
+def api_base():
+    base = os.environ.get("TRANSCRIBE_API_BASE", "https://transcribe.so/api/v1").rstrip("/")
+    u = urllib.parse.urlparse(base)
+    host = (u.hostname or "").lower()
+    if u.scheme == "https" and (host == "transcribe.so" or host.endswith(".transcribe.so")):
+        return base
+    if u.scheme in ("http", "https") and host in ("localhost", "127.0.0.1"):
+        return base
+    sys.exit(f"TRANSCRIBE_API_BASE must be an https transcribe.so address or localhost, got {base!r} "
+             "(the API key is sent there)")
+
+
 def api_get(path):
     key = os.environ.get("TRANSCRIBE_API_KEY")
     if not key:
         sys.exit("TRANSCRIBE_API_KEY is not set (create a key at https://transcribe.so/settings/api-keys)")
-    base = os.environ.get("TRANSCRIBE_API_BASE", "https://transcribe.so/api/v1")
-    req = urllib.request.Request(base + path, headers={"Authorization": f"Bearer {key}",
+    req = urllib.request.Request(api_base() + path, headers={"Authorization": f"Bearer {key}",
                                                        "User-Agent": "transcribe-so-vedit/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:

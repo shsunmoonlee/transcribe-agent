@@ -102,6 +102,10 @@ function scanText(label, text, banned, patterns, errors) {
   const hits = banned.filter((w) => stripped.includes(w));
   for (const re of patterns) { const m = stripped.match(re); if (m) hits.push(`"${m[0]}"`); }
   if (hits.length) errors.push(`banned words in ${label}: ${hits.join(", ")}`);
+  scanUrls(label, text, errors);
+}
+
+function scanUrls(label, text, errors) {
   for (const raw of text.match(/https?:\/\/[^\s"'<>()\[\]`\\]+/gi) || []) {
     let host = null;
     try { host = new URL(raw).hostname.toLowerCase(); } catch { /* reported below */ }
@@ -125,9 +129,10 @@ if (!iface || typeof iface !== "object") fail(".codex-plugin/plugin.json: missin
 if (!review || typeof review !== "object") fail('.codex-plugin/plugin.json: missing extensions["com.openai"].review');
 
 // Staged file list: explicit, so nothing ships that was not listed and scanned.
-// skills/ must hold at least one <skill>/ directory, each with exactly one file, SKILL.md.
+// skills/ must hold at least one <skill>/ directory, each with SKILL.md and optionally helper code
+// in <skill>/scripts/*.py. Code is not listing copy: only its URLs are checked.
 // Text entries carry the string that was scanned; that string is what gets written.
-const staged = [];   // {rel, text} | {rel, src} (binary) | {rel, manifest: true}
+const staged = [];   // {rel, text, code?} | {rel, src} (binary) | {rel, manifest: true}
 const stageErrors = [];
 const skillsDir = join(ROOT, "skills");
 if (!existsSync(skillsDir)) fail("missing skills/ directory");
@@ -137,19 +142,28 @@ for (const name of readdirSync(skillsDir).sort()) {
   const st = lstatSync(join(ROOT, rel));
   if (st.isSymbolicLink()) { stageErrors.push(`symlink under skills/: ${rel}`); continue; }
   if (name.startsWith(".")) { stageErrors.push(`dotfile under skills/: ${rel}`); continue; }
-  if (!st.isDirectory()) { stageErrors.push(`unexpected file under skills/ (only <skill>/SKILL.md ships): ${rel}`); continue; }
+  if (!st.isDirectory()) { stageErrors.push(`unexpected file under skills/ (only <skill>/SKILL.md and <skill>/scripts/*.py ship): ${rel}`); continue; }
   let hasSkill = false;
+  const code = [];
   for (const child of readdirSync(join(ROOT, rel)).sort()) {
     const crel = `${rel}/${child}`;
     const cst = lstatSync(join(ROOT, crel));
     if (cst.isSymbolicLink()) stageErrors.push(`symlink under skills/: ${crel}`);
     else if (child.startsWith(".")) stageErrors.push(`dotfile under skills/: ${crel}`);
-    else if (child !== "SKILL.md" || !cst.isFile()) stageErrors.push(`unexpected ${cst.isDirectory() ? "directory" : "file"} under skills/ (only <skill>/SKILL.md ships): ${crel}`);
+    else if (child === "scripts" && cst.isDirectory()) {
+      for (const f of readdirSync(join(ROOT, crel)).sort()) {
+        const frel = `${crel}/${f}`;
+        const fst = lstatSync(join(ROOT, frel));
+        if (fst.isSymbolicLink() || f.startsWith(".") || !fst.isFile() || !f.endsWith(".py")) {
+          stageErrors.push(`unexpected entry under ${crel}/ (only *.py files ship): ${frel}`);
+        } else code.push({ rel: frel, text: readText(frel), code: true });
+      }
+    } else if (child !== "SKILL.md" || !cst.isFile()) stageErrors.push(`unexpected ${cst.isDirectory() ? "directory" : "file"} under skills/ (only <skill>/SKILL.md and <skill>/scripts/*.py ship): ${crel}`);
     else hasSkill = true;
   }
   if (!hasSkill) { stageErrors.push(`${rel}/ has no SKILL.md`); continue; }
   skillCount++;
-  staged.push({ rel: `${rel}/SKILL.md`, text: readText(`${rel}/SKILL.md`) });
+  staged.push({ rel: `${rel}/SKILL.md`, text: readText(`${rel}/SKILL.md`) }, ...code);
 }
 if (!stageErrors.length && skillCount === 0) stageErrors.push("skills/ contains no skill");
 if (stageErrors.length) fail(["refusing to build:", ...stageErrors.map((e) => "  " + e)]);
@@ -180,7 +194,10 @@ delete scanReview.commerce_description;
 
 scanText(".codex-plugin/plugin.json (minus commerce_description)", JSON.stringify(scanManifest), BANNED, BANNED_PATTERNS, errors);
 scanText("commerce_description", commerceText, COMMERCE_BANNED, [], errors);
-for (const s of staged) if (s.text !== undefined) scanText(s.rel, s.text, BANNED, BANNED_PATTERNS, errors);
+for (const s of staged) {
+  if (s.code) scanUrls(s.rel, s.text, errors);
+  else if (s.text !== undefined) scanText(s.rel, s.text, BANNED, BANNED_PATTERNS, errors);
+}
 const commandsDir = join(ROOT, "commands");
 if (existsSync(commandsDir)) {
   for (const name of readdirSync(commandsDir).sort()) {

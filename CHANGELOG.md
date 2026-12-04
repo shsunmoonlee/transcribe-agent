@@ -13,6 +13,11 @@ Bump the version in every plugin manifest with each release; CI checks it.
   downloading it from the repository's main branch, so the skill only runs code from the installed
   plugin version (transcribe.so #4336). `examples/video-edit/vedit.py` stays as an identical copy for
   1.9.0 installs until 2027-03-01; CI checks that the two match.
+- `vedit.py` sends the API key only to an https transcribe.so address or localhost
+  (`TRANSCRIBE_API_BASE` pointing anywhere else is refused).
+- The README section on what the plugin runs now describes the helper.
+- `scripts/check-version.mjs` fails when a skill or command tells the agent to fetch code from the web,
+  and the OpenAI plugin ZIP ships `<skill>/scripts/*.py` as code (links checked, wording not).
 
 ## Plugin 1.9.0
 
