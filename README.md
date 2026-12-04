@@ -321,8 +321,9 @@ there.
   [`skills/video-edit/scripts/vedit.py`](skills/video-edit/scripts/vedit.py)
   (Python 3, standard library only, shell agents such as Claude Code).
   `vedit.py words` reads `TRANSCRIBE_API_KEY` from your environment and sends
-  it only to `https://transcribe.so/api/v1` (or a localhost address you set in
-  `TRANSCRIBE_API_BASE`) to fetch word timings; `render` runs your local
+  it only to an https transcribe.so address (`https://transcribe.so/api/v1`
+  unless you set `TRANSCRIBE_API_BASE`, which also accepts localhost) to fetch
+  word timings; `render` runs your local
   ffmpeg and ffprobe on the files you name and writes new files. It downloads
   nothing and sends no media anywhere.
 - **Nothing else:** no hooks, no local server, no package downloads and no
