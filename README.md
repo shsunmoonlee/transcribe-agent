@@ -130,6 +130,22 @@ Install. Or add it to `.cursor/mcp.json` by hand:
 {"mcpServers":{"transcribe":{"url":"https://transcribe.so/mcp"}}}
 ```
 
+### Kiro
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=transcribe-so&config=%7B%22url%22%3A%22https%3A%2F%2Ftranscribe.so%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+Click the badge, or add it to `.kiro/settings/mcp.json` (workspace) or
+`~/.kiro/settings/mcp.json` (all projects) by hand:
+
+```json
+{"mcpServers":{"transcribe-so":{"url":"https://transcribe.so/mcp"}}}
+```
+
+The Kiro IDE and CLI open a browser to sign in with your transcribe.so account
+on first use. Kiro Web and Mobile take an API key instead: add
+`"headers":{"Authorization":"Bearer tsk_live_..."}` with a key from
+https://transcribe.so/settings/api-keys.
+
 ### Antigravity CLI
 
 ```bash
