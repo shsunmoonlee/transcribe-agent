@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for vedit.py (standard library only): python3 examples/video-edit/test_vedit.py"""
+"""Unit tests for the bundled skills/video-edit/scripts/vedit.py: python3 examples/video-edit/test_vedit.py"""
 import json
 import os
 import subprocess
@@ -7,8 +7,9 @@ import sys
 import tempfile
 import unittest
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "skills", "video-edit", "scripts")
 sys.path.insert(0, HERE)
+sys.dont_write_bytecode = True  # keep __pycache__ out of the shipped skill folder
 import vedit  # noqa: E402
 
 
@@ -25,6 +26,27 @@ def run(*args):
     if r.returncode != 0:
         raise AssertionError(r.stderr)
     return r
+
+
+class ApiBase(unittest.TestCase):
+    def setUp(self):
+        self.saved = os.environ.pop("TRANSCRIBE_API_BASE", None)
+
+    def tearDown(self):
+        os.environ.pop("TRANSCRIBE_API_BASE", None)
+        if self.saved is not None:
+            os.environ["TRANSCRIBE_API_BASE"] = self.saved
+
+    def test_key_goes_only_to_transcribe_so_or_localhost(self):
+        self.assertEqual(vedit.api_base(), "https://transcribe.so/api/v1")
+        for ok in ("https://www.transcribe.so/api/v1/", "http://localhost:3000/api/v1"):
+            os.environ["TRANSCRIBE_API_BASE"] = ok
+            self.assertEqual(vedit.api_base(), ok.rstrip("/"))
+        for bad in ("https://example.com/api/v1", "http://transcribe.so/api/v1",
+                    "https://transcribe.so.example.com/api/v1", "file:///etc/passwd"):
+            os.environ["TRANSCRIBE_API_BASE"] = bad
+            with self.assertRaises(SystemExit):
+                vedit.api_base()
 
 
 class RoughCut(unittest.TestCase):

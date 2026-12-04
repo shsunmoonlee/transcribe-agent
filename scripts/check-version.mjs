@@ -1,14 +1,17 @@
 #!/usr/bin/env node
-// Checks the plugin version. Two rules:
+// Checks the plugin version and what the plugin tells the agent to run. Rules:
 //   1. Every plugin manifest carries the same version.
 //   2. When a plugin-facing file changed against the base ref, that version is strictly greater
 //      than the base's .claude-plugin/plugin.json version. The Claude directory picks up every
 //      merge to main, and its docs say to raise plugin.json's version with every release.
+//   3. No skill or command tells the agent to fetch code from the web (directories reject
+//      download-and-run; transcribe.so #4336). Ship helper code in <skill>/scripts/ instead.
+//   4. examples/video-edit/vedit.py equals the bundled skills/video-edit/scripts/vedit.py.
 // package.json is the CLI package with its own 0.x version, so it is not a plugin manifest here.
 //
 // Usage: node scripts/check-version.mjs [base-ref]   (or env BASE_REF; default origin/main)
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -81,6 +84,30 @@ const versions = MANIFESTS.map(([rel, pick]) => {
   if (!v) fail(`${rel} has no plugin version`);
   return [rel, v];
 });
+
+function readRel(rel) {
+  try { return readFileSync(join(ROOT, rel), "utf8"); } catch (e) { fail(`cannot read ${rel}: ${e.code || e.message}`); }
+}
+
+const FETCH_CODE = /\b(curl|wget)\b|\/raw\/|raw\.githubusercontent\.com/i;
+const agentDocs = readdirSync(join(ROOT, "skills")).map((n) => `skills/${n}/SKILL.md`)
+  .filter((rel) => existsSync(join(ROOT, rel)));
+if (existsSync(join(ROOT, "commands"))) {
+  for (const n of readdirSync(join(ROOT, "commands"))) if (n.endsWith(".md")) agentDocs.push(`commands/${n}`);
+}
+const fetching = agentDocs.filter((rel) => FETCH_CODE.test(readRel(rel)));
+if (fetching.length) {
+  fail(["These files tell the agent to fetch code from the web (curl, wget or a raw file URL):",
+    ...fetching.map((p) => `  ${p}`), "Ship the code in <skill>/scripts/ and run that copy instead."]);
+}
+
+// Plugin 1.9.0 told Claude to download examples/video-edit/vedit.py from main; 1.9.1+ runs the copy
+// bundled in the skill. Keep the two identical until 2027-03-01, then delete the examples copy and this rule.
+const BUNDLED_HELPER = "skills/video-edit/scripts/vedit.py";
+const LEGACY_HELPER = "examples/video-edit/vedit.py";
+if (readRel(BUNDLED_HELPER) !== readRel(LEGACY_HELPER)) {
+  fail([`${LEGACY_HELPER} differs from ${BUNDLED_HELPER}.`, `Edit ${BUNDLED_HELPER}, then copy it over ${LEGACY_HELPER}.`]);
+}
 
 const distinct = [...new Set(versions.map(([, v]) => v))];
 if (distinct.length !== 1) {
