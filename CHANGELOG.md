@@ -5,6 +5,13 @@ manifests (1.x, tracking the MCP server version).
 
 Bump the version in every plugin manifest with each release; CI checks it.
 
+## Plugin 1.9.2
+
+### Changed
+
+- README: Kiro install section with the Add to Kiro badge and the `.kiro/settings/mcp.json`
+  config. No behaviour change.
+
 ## Plugin 1.9.1
 
 ### Changed
