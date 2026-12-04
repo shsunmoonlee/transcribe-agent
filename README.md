@@ -204,10 +204,12 @@ transcribe-so ask <id> -q "What did the guest say about pricing?"
 Claude edits video from text. The `video-edit` skill takes word timings and speaker labels from
 transcribe.so and cuts on your machine with ffmpeg: a rough cut of a long talking-head take (dead air
 and false starts removed), vertical shorts that start and end on whole sentences, and captions (SRT
-plus Remotion `Caption[]` JSON) re-timed to the edit. The helper is one standard-library Python file:
+plus Remotion `Caption[]` JSON) re-timed to the edit. The helper is one standard-library Python file
+that ships inside the skill, `skills/video-edit/scripts/vedit.py`; the skill runs that copy and
+downloads nothing:
 
 ```bash
-curl -fsSL -o vedit.py https://github.com/shsunmoonlee/transcribe-agent/raw/main/examples/video-edit/vedit.py
+cp skills/video-edit/scripts/vedit.py .
 python3 vedit.py words 4821 -o words.json          # needs TRANSCRIBE_API_KEY
 python3 vedit.py roughcut words.json -o cuts.json
 python3 vedit.py render take.mp4 cuts.json edited.mp4 --words words.json

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for vedit.py (standard library only): python3 examples/video-edit/test_vedit.py"""
+"""Unit tests for the bundled skills/video-edit/scripts/vedit.py: python3 examples/video-edit/test_vedit.py"""
 import json
 import os
 import subprocess
@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "skills", "video-edit", "scripts")
 sys.path.insert(0, HERE)
 import vedit  # noqa: E402
 

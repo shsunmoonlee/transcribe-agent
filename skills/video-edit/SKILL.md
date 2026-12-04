@@ -14,8 +14,9 @@ standard library only) turns word timings into cut lists and renders them.
 
 1. ffmpeg and ffprobe on PATH (`ffmpeg -version`; on macOS `brew install ffmpeg` installs both). Homebrew's default build has no caption burn-in
    filter (no libass, no drawtext); the script writes caption files instead, see Captions.
-2. Get the helper:
-   `curl -fsSL -o vedit.py https://github.com/shsunmoonlee/transcribe-agent/raw/main/examples/video-edit/vedit.py`
+2. The helper ships with this skill: `scripts/vedit.py` in the folder that holds this SKILL.md.
+   Copy it into the project (`cp <this skill's folder>/scripts/vedit.py .`) or call it by that full
+   path; every `vedit.py` below means this bundled copy. Never download it from the web.
 3. An API key from https://transcribe.so/settings/api-keys in the environment variable
    `TRANSCRIBE_API_KEY`, used only by `vedit.py words` to save the timings to a file (they are too
    long to pass through the conversation).

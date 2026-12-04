@@ -5,6 +5,15 @@ manifests (1.x, tracking the MCP server version).
 
 Bump the version in every plugin manifest with each release; CI checks it.
 
+## Plugin 1.9.1
+
+### Changed
+
+- `video-edit` runs the helper bundled with the skill, `skills/video-edit/scripts/vedit.py`, instead of
+  downloading it from the repository's main branch, so the skill only runs code from the installed
+  plugin version (transcribe.so #4336). `examples/video-edit/vedit.py` stays as an identical copy for
+  1.9.0 installs until 2027-03-01; CI checks that the two match.
+
 ## Plugin 1.9.0
 
 ### Added

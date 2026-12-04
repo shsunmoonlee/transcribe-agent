@@ -82,6 +82,14 @@ const versions = MANIFESTS.map(([rel, pick]) => {
   return [rel, v];
 });
 
+// Plugin 1.9.0 told Claude to download examples/video-edit/vedit.py from main; 1.9.1+ runs the copy
+// bundled in the skill. Keep the two identical until 2027-03-01, then delete the examples copy and this rule.
+const BUNDLED_HELPER = "skills/video-edit/scripts/vedit.py";
+const LEGACY_HELPER = "examples/video-edit/vedit.py";
+if (readFileSync(join(ROOT, BUNDLED_HELPER), "utf8") !== readFileSync(join(ROOT, LEGACY_HELPER), "utf8")) {
+  fail([`${LEGACY_HELPER} differs from ${BUNDLED_HELPER}.`, `Edit ${BUNDLED_HELPER}, then copy it over ${LEGACY_HELPER}.`]);
+}
+
 const distinct = [...new Set(versions.map(([, v]) => v))];
 if (distinct.length !== 1) {
   fail(["Plugin manifests disagree on the version:", ...versions.map(([rel, v]) => `  ${v}  ${rel}`),
