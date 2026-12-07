@@ -5,6 +5,16 @@ manifests (1.x, tracking the MCP server version).
 
 Bump the version in every plugin manifest with each release; CI checks it.
 
+## Plugin 1.9.3
+
+### Changed
+
+- Connecting step reflects one-click connect: click Connect, keep the option Claude selects, and sign
+  in the first time a tool needs your account.
+- `transcribe-audio`: when a transcription refused for the balance, included hours or spend limit
+  comes back with `saved: true`, the job is kept; the agent points the user to the finish link or
+  their library and does not start a second job.
+
 ## Plugin 1.9.2
 
 ### Changed

@@ -30,6 +30,12 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
    `transcribe`; the server enforces it: if the real figure is higher the call
    is refused with `max_charge_exceeded` and nothing is started. Report the
    refused figure and ask; do not raise the ceiling yourself.
+   When `transcribe` is refused for the balance, the included hours or the
+   user's spend limit and the answer has `saved: true`, the job is kept: tell
+   the user to finish it from `finish_url` if one is given, or from their
+   transcribe.so library, and do not start a second job. Never call
+   `transcribe` again for that media; once the user has finished it, call
+   `waitForTranscription` with the `transcription_id`.
 2. Call `transcribe` with the source. It returns `id` immediately; jobs are
    asynchronous. When the recording names people, products or brands that
    speech recognition tends to misspell, pass `vocabulary`: up to 50
@@ -69,9 +75,11 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
    - NEW key: refusals are replayed under the key for 24 hours too, so a new
      key is needed only after a refusal you actually received that says
      nothing was started, once its cause is fixed (for example
-     `insufficient_funds` or `max_charge_exceeded` after the user resolved
-     it, or a corrected input), or in the `stale` case above. Changed
-     arguments after such a refusal are a new request and take the new key.
+     `insufficient_funds` without `saved: true`, or `max_charge_exceeded`,
+     after the user resolved it, or a corrected input), or in the `stale`
+     case above. Changed arguments after such a refusal are a new request and
+     take the new key. A refusal with `saved: true` kept the job: never call
+     `transcribe` again for it (see step 1).
    - Key rejected because the arguments differ, and you never got an answer
      to the first call: it may have gone through. Re-send the SAME key with
      the original arguments to get that result back, or check
@@ -85,17 +93,21 @@ webhook instead of polling (the per-job HMAC secret comes back as
 
 ## Connecting
 
-The tools above come from the hosted transcribe.so MCP server. The user signs
-in to it once in the browser (OAuth); new users can create a transcribe.so
-account on the same page.
+The tools above come from the hosted transcribe.so MCP server. In Claude,
+tell the user to click Connect on the transcribe.so plugin and keep the
+option Claude selects; they sign in the first time they start a
+transcription or open their library. New users can create a transcribe.so
+account on that sign-in page.
 
 If no transcribe.so tools (`getQuote`, `transcribe`) are available in this
-conversation, the server is not connected yet. Do not guess or invent results. Tell the user how to connect,
+conversation, or a tool call answers that sign-in is required, the server is
+not connected or not signed in yet. Do not guess or invent results. Tell the user how to connect,
 then continue once they have:
 
 - Claude apps and Cowork: open Customize, then Connectors
   (claude.ai/customize/connectors), choose transcribe.so (it may be listed as
-  transcribe-so), click Connect and sign in.
+  transcribe-so), click Connect and keep the option Claude selects. Claude
+  asks them to sign in the first time a tool needs their account.
 - Claude Code: run `/mcp`, choose the transcribe-so entry, and sign in in the
   browser window that opens.
 - Any other app: open its connector or MCP server settings, choose
